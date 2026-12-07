@@ -1,9 +1,9 @@
-fastapi==0.143.0
-uvicorn[standard]==0.54.0
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
 kubernetes==36.0.3
-boto3==1.43.118
+boto3==1.44.18
 pydantic==2.14.1
-pydantic-settings==2.15.0
+pydantic-settings==2.16.4
 python-json-logger==4.2.0
 Jinja2==3.1.6
 
