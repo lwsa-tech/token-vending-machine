@@ -233,7 +233,11 @@ def validate_token_and_extract_identity(
             detail=f"Failed to validate token: {e.reason}",
         )
 
-    if not response.status.authenticated:
+    # Since kubernetes 37 the client's models are typed, and every part of the
+    # review's answer may be absent. An answer without a status, a user or a
+    # username is treated as what it is: not an authenticated service account.
+    review = response.status
+    if review is None or not review.authenticated:
         logger.warning("Token authentication failed")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -241,8 +245,8 @@ def validate_token_and_extract_identity(
         )
 
     # Username format: system:serviceaccount:<namespace>:<service-account-name>
-    username = response.status.user.username
-    if not username.startswith("system:serviceaccount:"):
+    username = review.user.username if review.user is not None else None
+    if not username or not username.startswith("system:serviceaccount:"):
         logger.warning(
             "Token is not from a service account",
             extra={"username": username},
