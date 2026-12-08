@@ -1,6 +1,6 @@
 fastapi==0.165.1
 uvicorn[standard]==0.55.0
-kubernetes==36.0.3
+kubernetes==37.0.1
 boto3==1.44.18
 pydantic==2.14.1
 pydantic-settings==2.16.4
